@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: scientific-paper-rag-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install --upgrade pip && pip install -r requirements-backend.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.10"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: "llama-3.3-70b-versatile"
+      - key: GROQ_JUDGE_MODEL
+        value: "openai/gpt-oss-20b"
+      - key: LOCAL_EMBEDDING_MODEL
+        value: "sentence-transformers/all-MiniLM-L6-v2"
+      - key: CHROMA_PERSIST_DIR
+        value: "./data/chroma_db"
+      - key: CHROMA_COLLECTION_NAME
+        value: "scientific_papers_minilm_l6_v2"
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"

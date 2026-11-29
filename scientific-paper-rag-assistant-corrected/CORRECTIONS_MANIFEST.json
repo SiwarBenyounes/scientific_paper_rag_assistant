@@ -1,0 +1,24 @@
+{
+  "source_archive": "project.zip",
+  "chunking": {
+    "chunk_size": 900,
+    "chunk_overlap": 150,
+    "include_references": false
+  },
+  "fixes": [
+    "Centralized chunking configuration shared by production, parser defaults, benchmark and RAGAS.",
+    "Strict validation of inline and declared citations against retrieved citation tags.",
+    "Fail-closed handling of malformed structured model output.",
+    "Atomic per-case RAGAS checkpointing and compatible resume support.",
+    "Separate evaluation-only RAGAS/OpenAI dependencies from backend deployment dependencies.",
+    "RAGAS checkpoint reports now distinguish pipeline failures from metric/judge failures.",
+    "Reference-based RAGAS retrieval metrics remain enabled for partial-evidence cases and are skipped only for truly unanswerable cases (or legacy cases without evidence_status)."
+  ],
+  "excluded_local_artifacts": [
+    "ChromaDB indexes",
+    "FlashRank model cache",
+    "bundled Node.js runtime",
+    ".env secrets"
+  ],
+  "validation": "See TEST_RESULTS.txt; full integration tests require installation of project dependencies and a configured Groq API key for live provider tests."
+}

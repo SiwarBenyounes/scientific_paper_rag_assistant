@@ -1,0 +1,6 @@
+{
+  "name": "Scientific Paper RAG Assistant",
+  "description": "Production-grade scientific literature RAG assistant with hybrid search, neural reranking, inline citations, and automated Gemini evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

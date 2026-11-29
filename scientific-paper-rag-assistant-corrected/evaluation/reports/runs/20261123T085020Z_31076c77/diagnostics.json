@@ -1,0 +1,1428 @@
+{
+  "run_id": "20261123T085020Z_31076c77",
+  "run_stages": [
+    {
+      "stage": "pdf_native_text_extraction",
+      "status": "ok",
+      "duration_ms": 125.904,
+      "details": {
+        "pdf": "sample_paper.pdf",
+        "page_count": 2,
+        "nonempty_page_count": 2
+      }
+    },
+    {
+      "stage": "pdf_layout_conversion",
+      "status": "ok",
+      "duration_ms": 99.496,
+      "details": {
+        "pdf": "sample_paper.pdf",
+        "layout_page_count": 2,
+        "native_fallback_page_count": 0,
+        "table_hint_page_count": 0
+      }
+    },
+    {
+      "stage": "pdf_table_detection",
+      "status": "ok",
+      "duration_ms": 169.054,
+      "details": {
+        "pdf": "sample_paper.pdf",
+        "detected_table_count": 1
+      }
+    },
+    {
+      "stage": "pdf_processing",
+      "status": "ok",
+      "duration_ms": 433.632,
+      "details": {
+        "pdf_files": [
+          "sample_paper.pdf"
+        ]
+      }
+    },
+    {
+      "stage": "pdf_indexing",
+      "status": "ok",
+      "duration_ms": 1611.436,
+      "details": {
+        "configuration": "Dense",
+        "expected_chunk_count": 7,
+        "indexed_chunk_count": 7
+      }
+    },
+    {
+      "stage": "retrieval_warmup",
+      "status": "ok",
+      "duration_ms": 349.269,
+      "details": {
+        "configuration": "Dense",
+        "retrieved_chunk_ids": [
+          "173621745c4e45cd_text_0004",
+          "173621745c4e45cd_table_0006",
+          "173621745c4e45cd_text_0003",
+          "173621745c4e45cd_text_0005"
+        ]
+      }
+    },
+    {
+      "stage": "pdf_indexing",
+      "status": "ok",
+      "duration_ms": 1053.598,
+      "details": {
+        "configuration": "BM25",
+        "expected_chunk_count": 7,
+        "indexed_chunk_count": 7
+      }
+    },
+    {
+      "stage": "retrieval_warmup",
+      "status": "ok",
+      "duration_ms": 12.968,
+      "details": {
+        "configuration": "BM25",
+        "retrieved_chunk_ids": [
+          "173621745c4e45cd_text_0004",
+          "173621745c4e45cd_table_0006",
+          "173621745c4e45cd_text_0003",
+          "173621745c4e45cd_text_0001"
+        ]
+      }
+    },
+    {
+      "stage": "pdf_indexing",
+      "status": "ok",
+      "duration_ms": 150.03,
+      "details": {
+        "configuration": "Hybrid RRF",
+        "expected_chunk_count": 7,
+        "indexed_chunk_count": 7
+      }
+    },
+    {
+      "stage": "retrieval_warmup",
+      "status": "ok",
+      "duration_ms": 54.072,
+      "details": {
+        "configuration": "Hybrid RRF",
+        "retrieved_chunk_ids": [
+          "173621745c4e45cd_text_0004",
+          "173621745c4e45cd_table_0006",
+          "173621745c4e45cd_text_0003",
+          "173621745c4e45cd_text_0005"
+        ]
+      }
+    },
+    {
+      "stage": "pdf_indexing",
+      "status": "ok",
+      "duration_ms": 283.888,
+      "details": {
+        "configuration": "Hybrid RRF + FlashRank",
+        "expected_chunk_count": 7,
+        "indexed_chunk_count": 7
+      }
+    },
+    {
+      "stage": "retrieval_warmup",
+      "status": "ok",
+      "duration_ms": 13092.559,
+      "details": {
+        "configuration": "Hybrid RRF + FlashRank",
+        "retrieved_chunk_ids": [
+          "173621745c4e45cd_text_0004",
+          "173621745c4e45cd_table_0006",
+          "173621745c4e45cd_text_0003",
+          "173621745c4e45cd_text_0002"
+        ]
+      }
+    }
+  ],
+  "failure_report": [
+    {
+      "configuration": "Dense",
+      "question_id": "q5_chunking_benefit",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199252, Requested 1433. Please try again in 4m55.92s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q6_negative_control",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199250, Requested 1471. Please try again in 5m11.472s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q7_section_boundary_indexing",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199244, Requested 1764. Please try again in 7m15.456s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q8_hyphenated_token_normalization",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199243, Requested 1887. Please try again in 8m8.159999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q9_paper_title",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199237, Requested 1871. Please try again in 7m58.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q10_authors",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199236, Requested 1838. Please try again in 7m43.967999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q11_affiliation",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199231, Requested 1872. Please try again in 7m56.496s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q12_rct_expansion",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199226, Requested 1550. Please try again in 5m35.232s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q13_corpus_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199219, Requested 1756. Please try again in 7m1.2s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q14_preserved_information",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199219, Requested 1465. Please try again in 4m55.488s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q15_abstract_pipeline",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199214, Requested 1876. Please try again in 7m50.88s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q16_dense_search_failure",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199208, Requested 1887. Please try again in 7m53.039999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q17_mismatch_solution",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199204, Requested 1813. Please try again in 7m19.344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q18_dense_only_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199199, Requested 1852. Please try again in 7m34.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q19_hybrid_rrf_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199198, Requested 1897. Please try again in 7m53.039999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q20_dense_vs_hybrid_pvalues",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199194, Requested 1767. Please try again in 6m55.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q21_significance_claim",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199188, Requested 1549. Please try again in 5m18.384s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q22_median_latency",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199188, Requested 1554. Please try again in 5m20.544s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q23_best_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199181, Requested 1853. Please try again in 7m26.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q24_dense_to_hybrid_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199178, Requested 1564. Please try again in 5m20.544s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q25_dense_to_flashrank_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199177, Requested 1857. Please try again in 7m26.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q26_methodology_and_result",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199169, Requested 1889. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q27_search_and_chunking_multihop",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199168, Requested 1452. Please try again in 4m27.839999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q28_table_columns",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199161, Requested 1845. Please try again in 7m14.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q29_partial_test_sample_count",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199159, Requested 1846. Please try again in 7m14.159999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q30_partial_identifier_dosage",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199150, Requested 1391. Please try again in 3m53.712s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q31_partial_table_sample_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199149, Requested 1561. Please try again in 5m6.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q32_partial_latency_recall",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199140, Requested 1764. Please try again in 6m30.527999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q33_unanswerable_publication_metadata",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199137, Requested 1758. Please try again in 6m26.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q34_unanswerable_embedding_model",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199136, Requested 1730. Please try again in 6m14.111999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q35_unanswerable_trial_participants",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199129, Requested 1797. Please try again in 6m40.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Dense",
+      "question_id": "q36_unanswerable_gpu_memory",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199126, Requested 1807. Please try again in 6m43.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q5_chunking_benefit",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199252, Requested 1333. Please try again in 4m12.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q6_negative_control",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199247, Requested 1431. Please try again in 4m52.895999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q7_section_boundary_indexing",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199247, Requested 1757. Please try again in 7m13.728s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q8_hyphenated_token_normalization",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199243, Requested 1263. Please try again in 3m38.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q9_paper_title",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199238, Requested 1702. Please try again in 6m46.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q10_authors",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199234, Requested 1702. Please try again in 6m44.352s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q11_affiliation",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199231, Requested 1155. Please try again in 2m46.752s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q12_rct_expansion",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199230, Requested 1249. Please try again in 3m26.928s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q13_corpus_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199226, Requested 1707. Please try again in 6m43.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q14_preserved_information",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199215, Requested 1253. Please try again in 3m22.176s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q15_abstract_pipeline",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199214, Requested 1764. Please try again in 7m2.496s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q16_dense_search_failure",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199208, Requested 1687. Please try again in 6m26.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q17_mismatch_solution",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199208, Requested 1694. Please try again in 6m29.664s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q18_dense_only_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199199, Requested 1850. Please try again in 7m33.167999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q19_hybrid_rrf_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199195, Requested 1854. Please try again in 7m33.167999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q20_dense_vs_hybrid_pvalues",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199195, Requested 1805. Please try again in 7m12s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q21_significance_claim",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199189, Requested 1853. Please try again in 7m30.144s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q22_median_latency",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199188, Requested 1846. Please try again in 7m26.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q23_best_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199185, Requested 1757. Please try again in 6m46.943999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q24_dense_to_hybrid_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199181, Requested 1523. Please try again in 5m4.128s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q25_dense_to_flashrank_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199174, Requested 1522. Please try again in 5m0.672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q26_methodology_and_result",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199171, Requested 1856. Please try again in 7m23.664s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q27_search_and_chunking_multihop",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199165, Requested 1666. Please try again in 5m58.991999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q28_table_columns",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199160, Requested 1876. Please try again in 7m27.551999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q29_partial_test_sample_count",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199160, Requested 1769. Please try again in 6m41.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q30_partial_identifier_dosage",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199155, Requested 1360. Please try again in 3m42.48s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q31_partial_table_sample_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199149, Requested 1886. Please try again in 7m27.12s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q32_partial_latency_recall",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199145, Requested 1848. Please try again in 7m8.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q33_unanswerable_publication_metadata",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199137, Requested 1434. Please try again in 4m6.672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q34_unanswerable_embedding_model",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199136, Requested 1355. Please try again in 3m32.112s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q35_unanswerable_trial_participants",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199129, Requested 1250. Please try again in 2m43.728s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "BM25",
+      "question_id": "q36_unanswerable_gpu_memory",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199125, Requested 1351. Please try again in 3m25.632s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q4_statistical_test",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199253, Requested 1772. Please try again in 7m22.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q5_chunking_benefit",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199252, Requested 1512. Please try again in 5m30.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q6_negative_control",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199247, Requested 1885. Please try again in 8m9.024s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q7_section_boundary_indexing",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199245, Requested 1470. Please try again in 5m8.88s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q8_hyphenated_token_normalization",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199244, Requested 1777. Please try again in 7m21.072s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q9_paper_title",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199237, Requested 1546. Please try again in 5m38.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q10_authors",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199237, Requested 1760. Please try again in 7m10.704s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q11_affiliation",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199231, Requested 1839. Please try again in 7m42.239999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q12_rct_expansion",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199230, Requested 1754. Please try again in 7m5.087999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q13_corpus_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199223, Requested 1430. Please try again in 4m42.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q14_preserved_information",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199219, Requested 1758. Please try again in 7m2.063999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q15_abstract_pipeline",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199215, Requested 1429. Please try again in 4m38.208s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q16_dense_search_failure",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199208, Requested 1440. Please try again in 4m39.936s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q17_mismatch_solution",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199204, Requested 1782. Please try again in 7m5.952s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q18_dense_only_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199198, Requested 1517. Please try again in 5m8.88s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q19_hybrid_rrf_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199198, Requested 1897. Please try again in 7m53.039999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q20_dense_vs_hybrid_pvalues",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199194, Requested 1513. Please try again in 5m5.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q21_significance_claim",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199191, Requested 1549. Please try again in 5m19.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q22_median_latency",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199185, Requested 1762. Please try again in 6m49.104s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q23_best_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199184, Requested 1518. Please try again in 5m3.264s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q24_dense_to_hybrid_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199181, Requested 1822. Please try again in 7m13.296s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q25_dense_to_flashrank_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199173, Requested 1857. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q26_methodology_and_result",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199169, Requested 1889. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q27_search_and_chunking_multihop",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199164, Requested 1452. Please try again in 4m26.111999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q28_table_columns",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199161, Requested 1541. Please try again in 5m3.264s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q29_partial_test_sample_count",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199159, Requested 1434. Please try again in 4m16.176s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q30_partial_identifier_dosage",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199150, Requested 1695. Please try again in 6m5.039999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q31_partial_table_sample_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199149, Requested 1886. Please try again in 7m27.12s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q32_partial_latency_recall",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199144, Requested 1513. Please try again in 4m43.824s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q33_unanswerable_publication_metadata",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199137, Requested 1769. Please try again in 6m31.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q34_unanswerable_embedding_model",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199132, Requested 1690. Please try again in 5m55.104s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q35_unanswerable_trial_participants",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199129, Requested 1764. Please try again in 6m25.776s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF",
+      "question_id": "q36_unanswerable_gpu_memory",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199126, Requested 1728. Please try again in 6m8.928s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q5_chunking_benefit",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199250, Requested 1847. Please try again in 7m53.904s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q6_negative_control",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199248, Requested 1816. Please try again in 7m39.648s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q7_section_boundary_indexing",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199245, Requested 1805. Please try again in 7m33.6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q8_hyphenated_token_normalization",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199241, Requested 1473. Please try again in 5m8.448s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q9_paper_title",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199239, Requested 1305. Please try again in 3m55.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q10_authors",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199234, Requested 1346. Please try again in 4m10.559999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q11_affiliation",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199232, Requested 1729. Please try again in 6m55.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q12_rct_expansion",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199227, Requested 1685. Please try again in 6m33.984s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q13_corpus_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199224, Requested 1808. Please try again in 7m25.823999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q14_preserved_information",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199215, Requested 1731. Please try again in 6m48.671999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q15_abstract_pipeline",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199212, Requested 1429. Please try again in 4m36.912s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q16_dense_search_failure",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199209, Requested 1808. Please try again in 7m19.344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q17_mismatch_solution",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199205, Requested 1401. Please try again in 4m21.792s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q18_dense_only_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199200, Requested 1512. Please try again in 5m7.584s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q19_hybrid_rrf_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199195, Requested 1562. Please try again in 5m27.024s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q20_dense_vs_hybrid_pvalues",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199192, Requested 1894. Please try again in 7m49.152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q21_significance_claim",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199189, Requested 1884. Please try again in 7m43.536s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q22_median_latency",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199186, Requested 1554. Please try again in 5m19.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q23_best_table_row",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199182, Requested 1817. Please try again in 7m11.568s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q24_dense_to_hybrid_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199178, Requested 1899. Please try again in 7m45.264s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q25_dense_to_flashrank_delta",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199174, Requested 1898. Please try again in 7m43.104s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q26_methodology_and_result",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199169, Requested 1564. Please try again in 5m16.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q27_search_and_chunking_multihop",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199165, Requested 1778. Please try again in 6m47.376s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q28_table_columns",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199162, Requested 1541. Please try again in 5m3.696s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q29_partial_test_sample_count",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199155, Requested 1810. Please try again in 6m56.88s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q30_partial_identifier_dosage",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199150, Requested 1693. Please try again in 6m4.176s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q31_partial_table_sample_size",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199145, Requested 1850. Please try again in 7m9.84s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q32_partial_latency_recall",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199141, Requested 1891. Please try again in 7m25.823999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q33_unanswerable_publication_metadata",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199138, Requested 1432. Please try again in 4m6.24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q34_unanswerable_embedding_model",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199133, Requested 1395. Please try again in 3m48.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q35_unanswerable_trial_participants",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199130, Requested 1764. Please try again in 6m26.208s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "configuration": "Hybrid RRF + FlashRank",
+      "question_id": "q36_unanswerable_gpu_memory",
+      "stage": "groq_generation",
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m3bywtdxezfvawy5498mpmja` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199126, Requested 1429. Please try again in 3m59.76s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  ],
+  "flashrank_warmup_stages": {
+    "Dense": [
+      {
+        "stage": "dense_retrieval",
+        "status": "ok",
+        "duration_ms": 343.802,
+        "details": {
+          "limit": 20,
+          "candidate_count": 7
+        }
+      },
+      {
+        "stage": "bm25_retrieval",
+        "status": "skipped",
+        "duration_ms": 0.0,
+        "details": {
+          "limit": 20,
+          "reason": "retrieval mode excludes BM25"
+        }
+      },
+      {
+        "stage": "rrf_fusion",
+        "status": "ok",
+        "duration_ms": 0.205,
+        "details": {
+          "dense_candidate_count": 7,
+          "bm25_candidate_count": 0,
+          "rrf_k": 60,
+          "fused_candidate_count": 7
+        }
+      },
+      {
+        "stage": "retrieval_candidates",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_count": 7,
+          "retrieved_chunk_ids": [
+            "173621745c4e45cd_text_0004",
+            "173621745c4e45cd_table_0006",
+            "173621745c4e45cd_text_0003",
+            "173621745c4e45cd_text_0005",
+            "173621745c4e45cd_text_0002",
+            "173621745c4e45cd_text_0001",
+            "173621745c4e45cd_text_0000"
+          ],
+          "sources": [
+            {
+              "chunk_id": "173621745c4e45cd_text_0004",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_table_0006",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0003",
+              "section": "2. Methodology",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0005",
+              "section": "4. Discussion",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0002",
+              "section": "1. Introduction",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0001",
+              "section": "Abstract",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0000",
+              "section": "Front Matter",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Front Matter, Page 1]"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reranking",
+        "status": "skipped",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_limit": 15,
+          "candidate_count": 7,
+          "enabled": false
+        }
+      }
+    ],
+    "BM25": [
+      {
+        "stage": "dense_retrieval",
+        "status": "skipped",
+        "duration_ms": 0.0,
+        "details": {
+          "limit": 20,
+          "reason": "retrieval mode excludes dense"
+        }
+      },
+      {
+        "stage": "bm25_retrieval",
+        "status": "ok",
+        "duration_ms": 1.605,
+        "details": {
+          "limit": 20,
+          "candidate_count": 6
+        }
+      },
+      {
+        "stage": "rrf_fusion",
+        "status": "ok",
+        "duration_ms": 0.132,
+        "details": {
+          "dense_candidate_count": 0,
+          "bm25_candidate_count": 6,
+          "rrf_k": 60,
+          "fused_candidate_count": 6
+        }
+      },
+      {
+        "stage": "retrieval_candidates",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_count": 6,
+          "retrieved_chunk_ids": [
+            "173621745c4e45cd_text_0004",
+            "173621745c4e45cd_table_0006",
+            "173621745c4e45cd_text_0003",
+            "173621745c4e45cd_text_0001",
+            "173621745c4e45cd_text_0005",
+            "173621745c4e45cd_text_0002"
+          ],
+          "sources": [
+            {
+              "chunk_id": "173621745c4e45cd_text_0004",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_table_0006",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0003",
+              "section": "2. Methodology",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0001",
+              "section": "Abstract",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0005",
+              "section": "4. Discussion",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0002",
+              "section": "1. Introduction",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reranking",
+        "status": "skipped",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_limit": 15,
+          "candidate_count": 6,
+          "enabled": false
+        }
+      }
+    ],
+    "Hybrid RRF": [
+      {
+        "stage": "dense_retrieval",
+        "status": "ok",
+        "duration_ms": 46.561,
+        "details": {
+          "limit": 20,
+          "candidate_count": 7
+        }
+      },
+      {
+        "stage": "bm25_retrieval",
+        "status": "ok",
+        "duration_ms": 1.354,
+        "details": {
+          "limit": 20,
+          "candidate_count": 6
+        }
+      },
+      {
+        "stage": "rrf_fusion",
+        "status": "ok",
+        "duration_ms": 0.178,
+        "details": {
+          "dense_candidate_count": 7,
+          "bm25_candidate_count": 6,
+          "rrf_k": 60,
+          "fused_candidate_count": 7
+        }
+      },
+      {
+        "stage": "retrieval_candidates",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_count": 7,
+          "retrieved_chunk_ids": [
+            "173621745c4e45cd_text_0004",
+            "173621745c4e45cd_table_0006",
+            "173621745c4e45cd_text_0003",
+            "173621745c4e45cd_text_0005",
+            "173621745c4e45cd_text_0001",
+            "173621745c4e45cd_text_0002",
+            "173621745c4e45cd_text_0000"
+          ],
+          "sources": [
+            {
+              "chunk_id": "173621745c4e45cd_text_0004",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_table_0006",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0003",
+              "section": "2. Methodology",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0005",
+              "section": "4. Discussion",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0001",
+              "section": "Abstract",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0002",
+              "section": "1. Introduction",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0000",
+              "section": "Front Matter",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Front Matter, Page 1]"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reranking",
+        "status": "skipped",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_limit": 15,
+          "candidate_count": 7,
+          "enabled": false
+        }
+      }
+    ],
+    "Hybrid RRF + FlashRank": [
+      {
+        "stage": "dense_retrieval",
+        "status": "ok",
+        "duration_ms": 197.583,
+        "details": {
+          "limit": 20,
+          "candidate_count": 7
+        }
+      },
+      {
+        "stage": "bm25_retrieval",
+        "status": "ok",
+        "duration_ms": 0.912,
+        "details": {
+          "limit": 20,
+          "candidate_count": 6
+        }
+      },
+      {
+        "stage": "rrf_fusion",
+        "status": "ok",
+        "duration_ms": 0.179,
+        "details": {
+          "dense_candidate_count": 7,
+          "bm25_candidate_count": 6,
+          "rrf_k": 60,
+          "fused_candidate_count": 7
+        }
+      },
+      {
+        "stage": "retrieval_candidates",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "details": {
+          "candidate_count": 7,
+          "retrieved_chunk_ids": [
+            "173621745c4e45cd_text_0004",
+            "173621745c4e45cd_table_0006",
+            "173621745c4e45cd_text_0003",
+            "173621745c4e45cd_text_0005",
+            "173621745c4e45cd_text_0001",
+            "173621745c4e45cd_text_0002",
+            "173621745c4e45cd_text_0000"
+          ],
+          "sources": [
+            {
+              "chunk_id": "173621745c4e45cd_text_0004",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_table_0006",
+              "section": "3. Results",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0003",
+              "section": "2. Methodology",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0005",
+              "section": "4. Discussion",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0001",
+              "section": "Abstract",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0002",
+              "section": "1. Introduction",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]"
+            },
+            {
+              "chunk_id": "173621745c4e45cd_text_0000",
+              "section": "Front Matter",
+              "citation_tag": "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Front Matter, Page 1]"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reranker_initialization",
+        "status": "ok",
+        "duration_ms": 11747.161,
+        "details": {
+          "model_name": "ms-marco-MiniLM-L-12-v2",
+          "disk_cache_hit": false,
+          "max_length": 512,
+          "execution_providers": [
+            "CPUExecutionProvider"
+          ]
+        }
+      },
+      {
+        "stage": "flashrank_tokenization",
+        "status": "ok",
+        "duration_ms": 6.47,
+        "details": {
+          "pair_count": 7
+        }
+      },
+      {
+        "stage": "flashrank_onnx_inference",
+        "status": "ok",
+        "duration_ms": 1130.987,
+        "details": {
+          "pair_count": 7,
+          "execution_providers": [
+            "CPUExecutionProvider"
+          ]
+        }
+      },
+      {
+        "stage": "flashrank_rerank_total",
+        "status": "ok",
+        "duration_ms": 1140.483,
+        "details": {
+          "model_name": "ms-marco-MiniLM-L-12-v2",
+          "candidate_count": 7,
+          "execution_providers": [
+            "CPUExecutionProvider"
+          ]
+        }
+      },
+      {
+        "stage": "reranking",
+        "status": "ok",
+        "duration_ms": 12888.113,
+        "details": {
+          "candidate_limit": 15,
+          "candidate_count": 7,
+          "enabled": true,
+          "reranked_candidate_count": 7
+        }
+      }
+    ]
+  },
+  "flashrank_case_timing": {
+    "Dense": {
+      "reranker_initialization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_tokenization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_onnx_inference": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_rerank_total": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      }
+    },
+    "BM25": {
+      "reranker_initialization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_tokenization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_onnx_inference": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_rerank_total": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      }
+    },
+    "Hybrid RRF": {
+      "reranker_initialization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_tokenization": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_onnx_inference": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      },
+      "flashrank_rerank_total": {
+        "sample_count": 0,
+        "mean_ms": null,
+        "p95_ms": null
+      }
+    },
+    "Hybrid RRF + FlashRank": {
+      "reranker_initialization": {
+        "sample_count": 1,
+        "mean_ms": 11747.161,
+        "p95_ms": 11747.161
+      },
+      "flashrank_tokenization": {
+        "sample_count": 36,
+        "mean_ms": 4.0636,
+        "p95_ms": 10.74
+      },
+      "flashrank_onnx_inference": {
+        "sample_count": 36,
+        "mean_ms": 884.82,
+        "p95_ms": 1255.21
+      },
+      "flashrank_rerank_total": {
+        "sample_count": 36,
+        "mean_ms": 890.4031,
+        "p95_ms": 1259.46
+      }
+    }
+  }
+}

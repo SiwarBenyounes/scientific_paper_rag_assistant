@@ -1,0 +1,51 @@
+{
+  "evaluation_model": "openai/gpt-oss-120b",
+  "retrieval_configuration": "Hybrid RRF + FlashRank",
+  "top_k": 4,
+  "dataset": "evaluation\\test_dataset_ragas_smoke.json",
+  "pdf_files": [
+    "C:\\Users\\Dell\\Downloads\\project (1)\\data\\raw_pdfs\\sample_paper.pdf"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": 0.5,
+      "scored_cases": 2
+    },
+    "context_precision": {
+      "mean": 1.0,
+      "scored_cases": 2
+    },
+    "context_recall": {
+      "mean": 1.0,
+      "scored_cases": 2
+    },
+    "total_cases": 2,
+    "failed_cases": 0
+  },
+  "results": [
+    {
+      "id": "q1_table_metrics",
+      "category": "table_lookup",
+      "question": "What Context Precision, Faithfulness, and p-value did RRF + FlashRank achieve in Table 1?",
+      "expected_insufficient_evidence": false,
+      "predicted_insufficient_evidence": false,
+      "faithfulness": 1.0,
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0,
+      "retrieved_context_count": 4,
+      "error": null
+    },
+    {
+      "id": "q2_lexical_drug_hr",
+      "category": "exact_identifier",
+      "question": "Which pharmacological identifier and hazard ratio (HR) are cited in the Introduction as examples where dense vector search struggles?",
+      "expected_insufficient_evidence": false,
+      "predicted_insufficient_evidence": false,
+      "faithfulness": 0.0,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "retrieved_context_count": 4,
+      "error": null
+    }
+  ]
+}

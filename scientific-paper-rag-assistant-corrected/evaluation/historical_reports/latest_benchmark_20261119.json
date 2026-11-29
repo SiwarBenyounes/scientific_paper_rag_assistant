@@ -1,0 +1,298 @@
+{
+  "generated_at_utc": "2026-11-19T12:21:08.196985+00:00",
+  "paper_titles": [
+    "Hybrid Neural Retrieval for Clinical Trial Synthesis",
+    "Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review"
+  ],
+  "dataset_size": 12,
+  "generation_model": "openai/gpt-oss-120b",
+  "eval_model": "openai/gpt-oss-20b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "runs": [
+    {
+      "summary": {
+        "configuration": "Hybrid (Dense+BM25+RRF) + FlashRank",
+        "timestamp_utc": "2026-11-19T12:21:08.194787+00:00",
+        "total_cases": 12,
+        "answerable_cases": 11,
+        "negative_control_cases": 1,
+        "top_k": 4,
+        "use_reranker": true,
+        "faithfulness": 0.4545,
+        "answer_relevance": 0.8936,
+        "context_precision": 0.6742,
+        "citation_compliance_rate": 1.0,
+        "abstention_accuracy": 1.0,
+        "mean_retrieval_latency_ms": 5857.4108,
+        "mean_total_latency_ms": 7335.9933,
+        "p95_total_latency_ms": 47929.1
+      },
+      "cases": [
+        {
+          "case_id": "q1_table_metrics",
+          "category": "table_lookup",
+          "question": "What Context Precision, Faithfulness, and p-value did RRF + FlashRank achieve in Table 1?",
+          "answer": "RRF + FlashRank achieved a Context Precision of 0.93 +/- 0.02, Faithfulness of 0.95 +/- 0.01, and a p-value of < 0.001 [Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "context_precision": 0.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 46026.93,
+          "generation_latency_ms": 1902.02,
+          "total_latency_ms": 47929.1,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]"
+          ]
+        },
+        {
+          "case_id": "q2_lexical_drug_hr",
+          "category": "exact_identifier",
+          "question": "Which pharmacological identifier and hazard ratio (HR) are cited in the Introduction as examples where dense vector search struggles?",
+          "answer": "The Introduction cites the rare pharmacological identifier BNT162b2 and the exact hazard ratio HR = 0.68 as examples where dense vector search struggles [Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2887.52,
+          "generation_latency_ms": 1193.68,
+          "total_latency_ms": 4081.27,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2.7. Safety and security enhancements, Pages 9-10]"
+          ]
+        },
+        {
+          "case_id": "q3_rrf_formula",
+          "category": "methodology_equation",
+          "question": "What RRF equation and k value are explicitly stated in the Methodology?",
+          "answer": "The Methodology section defines the Reciprocal Rank Fusion (RRF) score as RRF(d) = 1/(k + r_dense(d)) + 1/(k + r_bm25(d)), with the parameter k set to 60 [Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "context_precision": 0.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2520.42,
+          "generation_latency_ms": 908.37,
+          "total_latency_ms": 3428.86,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]"
+          ]
+        },
+        {
+          "case_id": "q4_statistical_test",
+          "category": "statistical_methodology",
+          "question": "Which statistical hypothesis test, multiple-testing correction, and significance alpha level were applied in the experiments?",
+          "answer": "The experiments used two-sided Wilcoxon signed-rank tests with Bonferroni correction and a significance level of alpha = 0.01 [Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2071.57,
+          "generation_latency_ms": 883.95,
+          "total_latency_ms": 2955.58,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Front Matter, Page 1]"
+          ]
+        },
+        {
+          "case_id": "q5_chunking_benefit",
+          "category": "discussion_synthesis",
+          "question": "According to the Discussion, what practical benefit did section-aware chunking provide?",
+          "answer": "Section-aware chunking prevented tables from being split mid-row and ensured citations resolved cleanly to exact page numbers [Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2907.48,
+          "generation_latency_ms": 900.79,
+          "total_latency_ms": 3808.38,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 4. Discussion, Page 2]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, Front Matter, Page 1]"
+          ]
+        },
+        {
+          "case_id": "q6_negative_control",
+          "category": "out_of_scope_abstention",
+          "question": "What learning rate schedule and batch size were used to pretrain the Llama-3 70B backbone?",
+          "answer": "The provided excerpts do not contain any information about the learning rate schedule or batch size used to pretrain the Llama-3 70B backbone.",
+          "expected_insufficient_evidence": true,
+          "predicted_insufficient_evidence": true,
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": true,
+          "retrieval_latency_ms": 2620.69,
+          "generation_latency_ms": 762.56,
+          "total_latency_ms": 3383.46,
+          "top_retrieved_citations": [
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 3.1. Examples of real-world applications, Pages 11-12]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2.4. Public transit optimization, Pages 7-8]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]"
+          ]
+        },
+        {
+          "case_id": "q7_section_boundary_indexing",
+          "category": "retrieval_methodology",
+          "question": "At what document boundaries were documents segmented before dense indexing?",
+          "answer": "Documents were segmented at section boundaries before dense indexing [Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 1.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2654.81,
+          "generation_latency_ms": 970.05,
+          "total_latency_ms": 3624.94,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 1. Introduction, Page 1]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 3. Results, Page 2]"
+          ]
+        },
+        {
+          "case_id": "q8_hyphenated_token_normalization",
+          "category": "preprocessing_methodology",
+          "question": "What preprocessing was applied to hyphenated tokens such as cross-validation?",
+          "answer": "During preprocessing, hyphenated tokens such as crossvalidation are normalized [Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 0.9,
+          "context_precision": 0.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2271.32,
+          "generation_latency_ms": 604.98,
+          "total_latency_ms": 2876.38,
+          "top_retrieved_citations": [
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, 2. Methodology, Page 1]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 3.2. General lessons learned, Pages 12-14]",
+            "[Hybrid Neural Retrieval for Clinical Trial Synthesis, Abstract, Page 1]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]"
+          ]
+        },
+        {
+          "case_id": "q9_transport_review_domains",
+          "category": "cross_domain_synthesis",
+          "question": "Which transportation domains does the review identify as applications of AI, ML, and DL?",
+          "answer": "The review cites AI, ML, and DL applications across several transportation domains, including traffic management, connected and autonomous vehicles (CAVs), smart parking, public transit, freight logistics, sustainability, safety, and infrastructure monitoring [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 1.0,
+          "context_precision": 1.0,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 2400.29,
+          "generation_latency_ms": 2070.79,
+          "total_latency_ms": 4471.16,
+          "top_retrieved_citations": [
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 3.2. General lessons learned, Pages 12-14]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 3.3. Interdisciplinary impact, Page 14]"
+          ]
+        },
+        {
+          "case_id": "q10_transport_ai_challenges",
+          "category": "limitations_synthesis",
+          "question": "What technical and adoption challenges does the review identify for AI-driven transportation systems?",
+          "answer": "The review highlights several technical and adoption challenges for AI\u2011driven transportation systems. Technically, it points to data availability, algorithmic limitations, and scalability of AI/ML/DL models as major barriers to implementation [Artificial intelligence, machine learning and deep learning in advanced transportation systems, 1. Introduction, Pages 1-3] and [Artificial intelligence, machine learning and deep learning in advanced transportation systems, 4. Challenges and limitations, Page 14]. On the adoption side, the review notes practical and operational issues such as high cost, the difficulty of scaling pilot solutions to city\u2011wide or nationwide deployments, and the need for public acceptance of AI technologies [Artificial intelligence, machine learning and deep learning in advanced transportation systems, 4.2. Practical and operational challenges, Page 15].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 0.0,
+          "context_precision": 0.75,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 1246.2,
+          "generation_latency_ms": 2753.19,
+          "total_latency_ms": 3999.44,
+          "top_retrieved_citations": [
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 4.2. Practical and operational challenges, Page 15]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 4. Challenges and limitations, Page 14]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]"
+          ]
+        },
+        {
+          "case_id": "q11_transport_future_directions",
+          "category": "future_research",
+          "question": "Which emerging research directions does the review highlight for transportation AI?",
+          "answer": "The review highlights emerging research directions such as the integration of AI with Internet of Things (IoT) devices, 5G networks, and blockchain technology [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]; federated learning approaches; multimodal transportation optimization; and the development of energy\u2011efficient AI systems [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, Front Matter, Page 1]. It also calls for interdisciplinary research collaborations to address current challenges [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3].",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 0.0,
+          "answer_relevance": 0.95,
+          "context_precision": 0.75,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 1148.83,
+          "generation_latency_ms": 1965.45,
+          "total_latency_ms": 3114.34,
+          "top_retrieved_citations": [
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 5. Key areas for future research, Page 17]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 1. Introduction, Pages 1-3]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, Front Matter, Page 1]"
+          ]
+        },
+        {
+          "case_id": "q12_transport_traffic_management",
+          "category": "application_detail",
+          "question": "How can AI-based traffic monitoring help transportation authorities manage congestion?",
+          "answer": "AI-based traffic monitoring enables authorities to anticipate high\u2011traffic areas and implement interventions before gridlock occurs, using real\u2011time data to detect incidents such as accidents or stalled vehicles for faster response [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. Deep\u2011learning image\u2011recognition applied to live video feeds further detects roadway anomalies, enhancing situational awareness [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. AI systems handle large\u2011scale spatio\u2011temporal data via distributed computing, spatial databases, and geospatial machine\u2011learning techniques, supporting comprehensive congestion analysis [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. Dynamic tolling (congestion pricing) adjusts toll rates based on traffic density and time of day, encouraging off\u2011peak travel and generating revenue for transit improvements [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. AI\u2011powered traffic signals reduce idle times, prioritize emergency and public\u2011transport vehicles, and improve intersection flow, directly mitigating congestion [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. Dynamic rerouting platforms provide drivers with alternative routes based on real\u2011time traffic, reducing individual travel times and overall network load [Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]. Together, these capabilities allow transportation authorities to continuously monitor conditions, predict congestion, and apply adaptive control measures to optimize network efficiency.",
+          "expected_insufficient_evidence": false,
+          "predicted_insufficient_evidence": false,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.98,
+          "context_precision": 0.9167,
+          "citation_valid": true,
+          "abstention_correct": null,
+          "retrieval_latency_ms": 1532.87,
+          "generation_latency_ms": 2826.09,
+          "total_latency_ms": 4359.01,
+          "top_retrieved_citations": [
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2.7. Safety and security enhancements, Pages 9-10]",
+            "[Artificial intelligence, machine learning and deep learning in advanced transportation systems, a review, 2. Applications in advanced transportation systems, Pages 3-6]"
+          ]
+        }
+      ]
+    }
+  ]
+}

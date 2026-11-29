@@ -1,0 +1,35 @@
+Scientific Paper RAG Assistant — correction validation
+
+Executed in the build environment:
+
+1. Python compileall
+   Command: python -m compileall -q backend evaluation frontend scripts tests
+   Result: PASS
+
+2. Focused regression tests
+   Command: python -m pytest tests/test_config.py tests/test_citation_validation.py tests/test_checkpointing.py -q
+   Result: PASS — 8 tests passed
+
+3. Python AST parsing
+   Result: PASS — all 35 Python files parsed successfully
+
+4. Shared chunking consistency
+   Result: PASS — production API, parser defaults, comprehensive benchmark, and RAGAS runner use the shared 900/150 configuration.
+
+5. Dataset integrity
+   Result: PASS — the frozen expanded evaluation dataset loads and contains 36 cases.
+
+Full existing integration suite:
+   Command: python -m pytest tests -q
+   Result: BLOCKED during collection because the build environment does not have project runtime packages installed (notably pymupdf4llm and chromadb). Attempting to install them was blocked because this environment has no package-index network access.
+
+Not performed:
+- No live Groq generation or RAGAS scoring was run; no API credentials were supplied to this build environment.
+- No full PDF parsing / ChromaDB / FlashRank integration test was claimed.
+
+To run the complete suite on the user's machine after installing dependencies:
+   python -m pip install -r requirements-backend.txt
+   python -m pip install -r requirements-evaluation.txt
+   python -m pytest tests -v
+
+The ZIP excludes local vector indexes and model caches. Re-ingest PDFs after extraction to build an index using the corrected chunking configuration.

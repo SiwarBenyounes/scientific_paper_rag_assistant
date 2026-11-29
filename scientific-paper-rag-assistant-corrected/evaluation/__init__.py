@@ -1,0 +1,1 @@
+"""Automated RAG evaluation suite."""

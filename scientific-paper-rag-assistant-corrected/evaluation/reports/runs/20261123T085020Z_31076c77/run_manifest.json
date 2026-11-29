@@ -1,0 +1,43 @@
+{
+  "run_id": "20261123T085020Z_31076c77",
+  "dataset_path": "C:\\Users\\Dell\\Downloads\\project (1)\\evaluation\\test_dataset_expanded_v1.json",
+  "dataset_sha256": "e938d6c18d528280a01af5bb3df63f0fb95bbc47d38b21269087f266b0de2ffa",
+  "corpus_manifest": [
+    {
+      "source_pdf": "sample_paper.pdf",
+      "pdf_sha256": "173621745c4e45cdbe8c557207223c55bf2e9318b1e7abf31709f217c304fa50",
+      "paper_id": "173621745c4e45cd",
+      "paper_title": "Hybrid Neural Retrieval for Clinical Trial Synthesis",
+      "chunk_count": 7
+    }
+  ],
+  "comparison_settings": {
+    "retrieval": {
+      "top_k": 4,
+      "dense_candidate_limit": 20,
+      "bm25_candidate_limit": 20,
+      "rerank_candidate_limit": 15,
+      "rrf_constant": 60
+    },
+    "generation": {
+      "model": "openai/gpt-oss-120b",
+      "temperature": 0.0,
+      "response_mime_type": "application/json",
+      "prompt_template_sha256": "aa463009571f45501aa0d73a68a057bb35719ea3dbf6d9d189162e677655fa71",
+      "system_instruction_sha256": "10553fee617d07d4ab71acbecf0ad73add5a1683e63e953051693b899023a329",
+      "schema_sha256": "ad1d43698ed3830d7cd647b69f2f40802aa88afb51a0f5a61c2885e9c156225c"
+    },
+    "judge": {
+      "model": "openai/gpt-oss-20b",
+      "temperature": 0.0,
+      "response_mime_type": "application/json",
+      "prompt_template_sha256": "1882de08aaa06ca8d59f8b412472635deec6c0f04bceb264149bd4b45cba4d0d",
+      "schema_sha256": "634a3ec9dc00a368e62da9e38aa57c1acd30668d41dc636e3ae9ae42bdc82bc5"
+    },
+    "reranker": {
+      "model": "ms-marco-MiniLM-L-12-v2",
+      "max_length": 512
+    }
+  },
+  "random_seed": 20250308
+}

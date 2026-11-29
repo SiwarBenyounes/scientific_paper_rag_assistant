@@ -1,0 +1,49 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local Scientific RAG Data
+data/raw_pdfs/*
+!data/raw_pdfs/.gitkeep
+data/chroma_db/*
+!data/chroma_db/.gitkeep
+evaluation/reports/*.json
+!evaluation/reports/.gitkeep
+!evaluation/reports/latest_benchmark.json
+!evaluation/reports/latest_benchmark.md
+
+# Streamlit secrets
+.streamlit/secrets.toml
+frontend/.streamlit/secrets.toml
+
+# Local data — never commit binary indexes, model caches, or source PDFs.
+data/chroma_db/
+data/chroma_db_eval/
+data/flashrank_cache/
+data/raw_pdfs/
+!data/raw_pdfs/.gitkeep
+
+# Local secrets and generated data
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+data/chroma_db/
+data/**/chroma.sqlite3
+data/**/index/
+data/cache/
+evaluation/results/ragas_checkpoint_*.json

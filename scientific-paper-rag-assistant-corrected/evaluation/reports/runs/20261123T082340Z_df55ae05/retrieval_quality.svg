@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="550.0" y="32" text-anchor="middle" font-size="20" font-family="Arial">Retrieval quality</text>
+<line x1="240" y1="55" x2="240" y2="450" stroke="#333"/>
+<line x1="240" y1="450" x2="1070" y2="450" stroke="#333"/>
+<rect x="20" y="492" width="12" height="12" fill="#2563eb"/><text x="37" y="503" font-size="12" font-family="Arial">Recall@K</text>
+<rect x="200" y="492" width="12" height="12" fill="#16a34a"/><text x="217" y="503" font-size="12" font-family="Arial">Precision@K</text>
+<rect x="380" y="492" width="12" height="12" fill="#f59e0b"/><text x="397" y="503" font-size="12" font-family="Arial">MRR</text>
+<rect x="560" y="492" width="12" height="12" fill="#dc2626"/><text x="577" y="503" font-size="12" font-family="Arial">nDCG@K</text>
+<text x="343.75" y="472" text-anchor="middle" font-size="11" font-family="Arial" transform="rotate(-25 343.75,472)">Dense</text>
+<rect x="248.3" y="97.8" width="29.0" height="352.2" fill="#2563eb"/>
+<rect x="289.8" y="349.3" width="29.0" height="100.7" fill="#16a34a"/>
+<rect x="331.3" y="162.7" width="29.0" height="287.3" fill="#f59e0b"/>
+<rect x="372.8" y="149.2" width="29.0" height="300.8" fill="#dc2626"/>
+<text x="551.25" y="472" text-anchor="middle" font-size="11" font-family="Arial" transform="rotate(-25 551.25,472)">BM25</text>
+<rect x="455.8" y="85.2" width="29.0" height="364.8" fill="#2563eb"/>
+<rect x="497.3" y="346.2" width="29.0" height="103.8" fill="#16a34a"/>
+<rect x="538.8" y="185.8" width="29.0" height="264.2" fill="#f59e0b"/>
+<rect x="580.3" y="160.8" width="29.0" height="289.2" fill="#dc2626"/>
+<text x="758.75" y="472" text-anchor="middle" font-size="11" font-family="Arial" transform="rotate(-25 758.75,472)">Hybrid RRF</text>
+<rect x="663.3" y="72.6" width="29.0" height="377.4" fill="#2563eb"/>
+<rect x="704.8" y="343.1" width="29.0" height="106.9" fill="#16a34a"/>
+<rect x="746.3" y="140.7" width="29.0" height="309.3" fill="#f59e0b"/>
+<rect x="787.8" y="125.2" width="29.0" height="324.8" fill="#dc2626"/>
+<text x="966.25" y="472" text-anchor="middle" font-size="11" font-family="Arial" transform="rotate(-25 966.25,472)">Hybrid RRF + FlashRank</text>
+<rect x="870.8" y="60.0" width="29.0" height="390.0" fill="#2563eb"/>
+<rect x="912.3" y="339.9" width="29.0" height="110.1" fill="#16a34a"/>
+<rect x="953.8" y="122.9" width="29.0" height="327.1" fill="#f59e0b"/>
+<rect x="995.3" y="108.0" width="29.0" height="342.0" fill="#dc2626"/>
+</svg>

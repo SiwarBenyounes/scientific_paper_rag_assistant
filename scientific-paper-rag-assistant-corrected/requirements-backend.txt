@@ -1,0 +1,27 @@
+# Backend-only dependencies for Render Free Tier (512 MB RAM)
+# Keeps builds fast by excluding Streamlit UI packages.
+
+# --- Text generation and local embeddings ---
+groq>=0.18.0,<1.0.0
+sentence-transformers>=3.3.1,<6.0.0
+# --- Backend API (FastAPI) ---
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+python-multipart>=0.0.12,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+
+# --- Scientific PDF Parsing & Table Extraction ---
+pymupdf>=1.24.10,<2.0.0
+pymupdf4llm>=0.0.17,<1.0.0
+pdfplumber>=0.11.4,<1.0.0
+
+# --- Hybrid Retrieval & Lightweight ONNX Reranking ---
+chromadb>=0.5.20,<1.0.0
+rank-bm25>=0.2.2,<1.0.0
+flashrank>=0.2.9,<1.0.0
+numpy>=1.26.4,<3.0.0
+
+# --- Rate Limiting, Retries & Config ---
+tenacity>=9.0.0,<10.0.0
+python-dotenv>=1.0.1,<2.0.0

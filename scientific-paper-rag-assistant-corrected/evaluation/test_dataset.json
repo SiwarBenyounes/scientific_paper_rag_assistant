@@ -1,0 +1,66 @@
+[
+  {
+    "id": "q1_table_metrics",
+    "category": "table_lookup",
+    "question": "What Context Precision, Faithfulness, and p-value did RRF + FlashRank achieve in Table 1?",
+    "ground_truth": "RRF + FlashRank achieved Context Precision of 0.93 +/- 0.02, Faithfulness of 0.95 +/- 0.01, and p-value < 0.001.",
+    "expected_section": "3. Results",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q2_lexical_drug_hr",
+    "category": "exact_identifier",
+    "question": "Which pharmacological identifier and hazard ratio (HR) are cited in the Introduction as examples where dense vector search struggles?",
+    "ground_truth": "The Introduction cites the pharmacological identifier BNT162b2 and the exact hazard ratio HR = 0.68.",
+    "expected_section": "1. Introduction",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q3_rrf_formula",
+    "category": "methodology_equation",
+    "question": "What RRF equation and k value are explicitly stated in the Methodology?",
+    "ground_truth": "RRF(d) = 1/(k + r_dense(d)) + 1/(k + r_bm25(d)), using k = 60.",
+    "expected_section": "2. Methodology",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q4_statistical_test",
+    "category": "statistical_methodology",
+    "question": "Which statistical hypothesis test, multiple-testing correction, and significance alpha level were applied in the experiments?",
+    "ground_truth": "Two-sided Wilcoxon signed-rank tests with Bonferroni correction at alpha = 0.01.",
+    "expected_section": "2. Methodology",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q5_chunking_benefit",
+    "category": "discussion_synthesis",
+    "question": "According to the Discussion, what practical benefit did section-aware chunking provide?",
+    "ground_truth": "Section-aware chunking prevented tables from being split mid-row and ensured citations resolved cleanly to exact page numbers.",
+    "expected_section": "4. Discussion",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q6_negative_control",
+    "category": "out_of_scope_abstention",
+    "question": "What learning rate schedule and batch size were used to pretrain the Llama-3 70B backbone?",
+    "ground_truth": "This information is not present in the paper; the system should report insufficient evidence.",
+    "expected_section": null,
+    "expected_insufficient_evidence": true
+  },
+  {
+    "id": "q7_section_boundary_indexing",
+    "category": "retrieval_methodology",
+    "question": "At what document boundaries were documents segmented before dense indexing?",
+    "ground_truth": "Documents were segmented at section boundaries before dense indexing.",
+    "expected_section": "2. Methodology",
+    "expected_insufficient_evidence": false
+  },
+  {
+    "id": "q8_hyphenated_token_normalization",
+    "category": "preprocessing_methodology",
+    "question": "What preprocessing was applied to hyphenated tokens such as cross-validation?",
+    "ground_truth": "Hyphenated tokens such as cross-validation are normalized during preprocessing.",
+    "expected_section": "2. Methodology",
+    "expected_insufficient_evidence": false
+  }
+]

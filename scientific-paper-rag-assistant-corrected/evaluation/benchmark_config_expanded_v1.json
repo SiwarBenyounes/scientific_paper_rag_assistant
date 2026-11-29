@@ -1,0 +1,150 @@
+{
+  "configuration_version": 1,
+  "status": "prepared_not_executed",
+  "dataset": {
+    "path": "evaluation/test_dataset_expanded_v1.json",
+    "sha256": "e938d6c18d528280a01af5bb3df63f0fb95bbc47d38b21269087f266b0de2ffa",
+    "question_count": 36,
+    "evidence_status_counts": {
+      "complete": 27,
+      "partial": 4,
+      "unanswerable": 5
+    }
+  },
+  "corpus": [
+    {
+      "path": "data/raw_pdfs/sample_paper.pdf",
+      "sha256": "173621745c4e45cdbe8c557207223c55bf2e9318b1e7abf31709f217c304fa50",
+      "parsed_chunk_count": 7
+    }
+  ],
+  "evaluation": {
+    "top_k": 4,
+    "random_seed": 20250308,
+    "candidate_limits": {
+      "dense": 20,
+      "bm25": 20,
+      "rerank": 15
+    },
+    "rrf_k": 60,
+    "configurations": [
+      {
+        "name": "Dense",
+        "retrieval_mode": "dense",
+        "use_reranker": false
+      },
+      {
+        "name": "BM25",
+        "retrieval_mode": "bm25",
+        "use_reranker": false
+      },
+      {
+        "name": "Hybrid RRF",
+        "retrieval_mode": "hybrid",
+        "use_reranker": false
+      },
+      {
+        "name": "Hybrid RRF + FlashRank",
+        "retrieval_mode": "hybrid",
+        "use_reranker": true
+      }
+    ],
+    "reranker": {
+      "model": "ms-marco-MiniLM-L-12-v2",
+      "max_length": 512
+    }
+  },
+  "models": {
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "generation": {
+      "model": "openai/gpt-oss-120b",
+      "temperature": 0.0,
+      "response_mime_type": "application/json",
+      "api_response_format": {
+        "type": "json_object"
+      }
+    },
+    "judge": {
+      "model": "openai/gpt-oss-20b",
+      "temperature": 0.0,
+      "response_mime_type": "application/json",
+      "api_response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "parser": {
+    "chunk_size": 900,
+    "chunk_overlap": 150,
+    "min_chunk_chars": 80,
+    "include_references": false
+  },
+  "prompt_and_schema_sha256": {
+    "generation_prompt_template": "aa463009571f45501aa0d73a68a057bb35719ea3dbf6d9d189162e677655fa71",
+    "generation_system_instruction": "10553fee617d07d4ab71acbecf0ad73add5a1683e63e953051693b899023a329",
+    "generation_schema": "ad1d43698ed3830d7cd647b69f2f40802aa88afb51a0f5a61c2885e9c156225c",
+    "judge_prompt_template": "1882de08aaa06ca8d59f8b412472635deec6c0f04bceb264149bd4b45cba4d0d",
+    "judge_schema": "634a3ec9dc00a368e62da9e38aa57c1acd30668d41dc636e3ae9ae42bdc82bc5"
+  },
+  "metrics": [
+    "recall_at_k",
+    "precision_at_k",
+    "mrr",
+    "ndcg_at_k",
+    "faithfulness",
+    "answer_relevancy",
+    "correctness",
+    "citation_precision",
+    "citation_coverage",
+    "citation_validity",
+    "true_abstention_rate",
+    "false_abstention_rate",
+    "partial_abstention_rate",
+    "answerable_question_coverage",
+    "retrieval_latency_ms",
+    "generation_latency_ms",
+    "total_latency_ms",
+    "prompt_tokens",
+    "output_tokens",
+    "operational_success"
+  ],
+  "isolation": {
+    "output_directory": "evaluation/reports/runs/<unique_run_id>",
+    "temporary_chroma_per_configuration": true,
+    "benchmark_executed": false,
+    "external_llm_calls_made": false
+  },
+  "previous_run_provenance": {
+    "report": "evaluation/reports/comprehensive_benchmark.json",
+    "previous_dataset_sha256": "17fd7963c0627340726a30c660a3abf832ed02590dcdcba5003bfd4c0c1f7d98",
+    "original_8_question_dataset_sha256": "91cdbc8b5ef312e9f9c85d9a64f5d5e155601e74c4154dfd909a9b28cc1f7879",
+    "verified_from_report": [
+      "dataset SHA-256 before the Q8 wording correction",
+      "top_k",
+      "four configuration names",
+      "embedding model",
+      "generation model and temperature",
+      "judge model",
+      "random seed",
+      "Python and package versions"
+    ],
+    "not_independently_verifiable_from_previous_artifacts": [
+      "candidate limits",
+      "RRF k",
+      "reranker model and maximum length",
+      "parser settings",
+      "judge temperature",
+      "prompt and schema fingerprints",
+      "the exact source revision used for previous metric implementations",
+      "provider-default generation parameters such as max token limits"
+    ],
+    "note": "The frozen values above are the requested values or current runner settings. The previous report does not establish historical values for the listed unverifiable settings. The current Groq client does not explicitly set max_tokens or top_p."
+  },
+  "previous_run_package_versions": {
+    "python": "3.11.9",
+    "groq": "0.37.1",
+    "chromadb": "0.6.3",
+    "sentence-transformers": "5.7.0",
+    "flashrank": "0.2.10"
+  }
+}
